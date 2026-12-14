@@ -1,0 +1,246 @@
+{
+    "dataset": "AIOmarRehan/Brain_Tumor_MRI_Dataset",
+    "task": "four-class educational MRI image classification",
+    "classes": [
+        "glioma",
+        "meningioma",
+        "notumor",
+        "pituitary"
+    ],
+    "image_size": [
+        160,
+        160
+    ],
+    "batch_size": 16,
+    "starting_model": "brain_mri_mobilenetv2_v1.keras",
+    "backbone": "MobileNetV2 ImageNet, fine-tuned final layers",
+    "unfreeze_last_layers": 30,
+    "trainable_backbone_layers": [
+        "block_14_expand",
+        "block_14_expand_relu",
+        "block_14_depthwise",
+        "block_14_depthwise_relu",
+        "block_14_project",
+        "block_14_add",
+        "block_15_expand",
+        "block_15_expand_relu",
+        "block_15_depthwise",
+        "block_15_depthwise_relu",
+        "block_15_project",
+        "block_15_add",
+        "block_16_expand",
+        "block_16_expand_relu",
+        "block_16_depthwise",
+        "block_16_depthwise_relu",
+        "block_16_project",
+        "Conv_1",
+        "out_relu"
+    ],
+    "learning_rate": 1e-05,
+    "epochs_completed": 8,
+    "split_counts": {
+        "train": {
+            "glioma": 210,
+            "meningioma": 214,
+            "notumor": 283,
+            "pituitary": 210
+        },
+        "validation": {
+            "glioma": 45,
+            "meningioma": 46,
+            "notumor": 61,
+            "pituitary": 45
+        },
+        "test": {
+            "glioma": 45,
+            "meningioma": 46,
+            "notumor": 61,
+            "pituitary": 45
+        }
+    },
+    "test_metrics": {
+        "test_accuracy": 0.8121827411167513,
+        "macro_precision": 0.8127318675507464,
+        "macro_recall": 0.8029302288746337,
+        "macro_f1": 0.7939961677666596,
+        "confusion_matrix": [
+            [
+                34,
+                6,
+                0,
+                5
+            ],
+            [
+                5,
+                24,
+                4,
+                13
+            ],
+            [
+                1,
+                1,
+                57,
+                2
+            ],
+            [
+                0,
+                0,
+                0,
+                45
+            ]
+        ],
+        "class_metrics": {
+            "glioma": {
+                "precision": 0.85,
+                "recall": 0.7555555555555555,
+                "f1_score": 0.7999999999999998,
+                "correct": 34,
+                "total": 45
+            },
+            "meningioma": {
+                "precision": 0.7741935483870968,
+                "recall": 0.5217391304347826,
+                "f1_score": 0.6233766233766235,
+                "correct": 24,
+                "total": 46
+            },
+            "notumor": {
+                "precision": 0.9344262295081968,
+                "recall": 0.9344262295081968,
+                "f1_score": 0.9344262295081968,
+                "correct": 57,
+                "total": 61
+            },
+            "pituitary": {
+                "precision": 0.6923076923076923,
+                "recall": 1.0,
+                "f1_score": 0.8181818181818181,
+                "correct": 45,
+                "total": 45
+            }
+        },
+        "test_images": 197
+    },
+    "v1_test_metrics_for_reference_only": {
+        "test_accuracy": 0.7715736040609137,
+        "macro_precision": 0.80037985889068,
+        "macro_recall": 0.7592104221113487,
+        "macro_f1": 0.7440697500841849,
+        "confusion_matrix": [
+            [
+                33,
+                2,
+                2,
+                8
+            ],
+            [
+                7,
+                18,
+                5,
+                16
+            ],
+            [
+                1,
+                0,
+                57,
+                3
+            ],
+            [
+                0,
+                0,
+                1,
+                44
+            ]
+        ],
+        "class_metrics": {
+            "glioma": {
+                "precision": 0.8048780487804879,
+                "recall": 0.7333333333333333,
+                "f1_score": 0.7674418604651163,
+                "correct": 33,
+                "total": 45
+            },
+            "meningioma": {
+                "precision": 0.9,
+                "recall": 0.391304347826087,
+                "f1_score": 0.5454545454545454,
+                "correct": 18,
+                "total": 46
+            },
+            "notumor": {
+                "precision": 0.8769230769230769,
+                "recall": 0.9344262295081968,
+                "f1_score": 0.9047619047619049,
+                "correct": 57,
+                "total": 61
+            },
+            "pituitary": {
+                "precision": 0.6197183098591549,
+                "recall": 0.9777777777777777,
+                "f1_score": 0.7586206896551724,
+                "correct": 44,
+                "total": 45
+            }
+        },
+        "test_images": 197
+    },
+    "history": {
+        "accuracy": [
+            0.8887677192687988,
+            0.912759006023407,
+            0.9312977194786072,
+            0.9356597661972046,
+            0.94547438621521,
+            0.9585605263710022,
+            0.9651036262512207,
+            0.972737193107605
+        ],
+        "loss": [
+            0.326253741979599,
+            0.25454458594322205,
+            0.2113453596830368,
+            0.18241851031780243,
+            0.17578628659248352,
+            0.13618798553943634,
+            0.12195276468992233,
+            0.11981639266014099
+        ],
+        "val_accuracy": [
+            0.8426395654678345,
+            0.8324872851371765,
+            0.8883248567581177,
+            0.8629441857337952,
+            0.8527919054031372,
+            0.8477157354354858,
+            0.8730964660644531,
+            0.8527919054031372
+        ],
+        "val_loss": [
+            0.41920965909957886,
+            0.47047826647758484,
+            0.3379160165786743,
+            0.3568267822265625,
+            0.4009090065956116,
+            0.4111456274986267,
+            0.36595162749290466,
+            0.388803094625473
+        ],
+        "learning_rate": [
+            9.999999747378752e-06,
+            9.999999747378752e-06,
+            9.999999747378752e-06,
+            9.999999747378752e-06,
+            9.999999747378752e-06,
+            4.999999873689376e-06,
+            4.999999873689376e-06,
+            2.499999936844688e-06
+        ]
+    },
+    "limitations": [
+        "The selected source repository contains 1,311 images, not the full 7,023-image collection.",
+        "The source does not provide patient identifiers; the prepared split is image-level, not patient-level.",
+        "Dataset labels are not independent clinical diagnoses.",
+        "The test split was already used to evaluate V1; V2 test results are a comparison, not an untouched external validation.",
+        "This model is for educational demonstration only and must not be used for medical decisions."
+    ]
+}
