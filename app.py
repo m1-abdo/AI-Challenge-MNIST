@@ -74,6 +74,45 @@ INDUSTRIAL_CLASSES = [
 
 
 # =====================================================
+# MEDICAL BRAIN MRI MODEL CONFIGURATION
+# =====================================================
+
+MEDICAL_MODEL_FILE = (
+    ROOT / "models" / "brain_mri_mobilenetv2_v2.keras"
+)
+
+MEDICAL_METRICS_FILE = (
+    ROOT / "reports" / "brain_mri_metrics_v2.json"
+)
+
+MEDICAL_IMAGE_SIZE = (160, 160)
+
+# This order must exactly match CLASS_NAMES in the training script.
+MEDICAL_CLASSES = [
+    {
+        "code": "glioma",
+        "english": "Glioma",
+        "arabic": "ورم دبقي"
+    },
+    {
+        "code": "meningioma",
+        "english": "Meningioma",
+        "arabic": "ورم سحائي"
+    },
+    {
+        "code": "notumor",
+        "english": "No Tumor (dataset label)",
+        "arabic": "لا يوجد وسم ورم في بيانات المجموعة"
+    },
+    {
+        "code": "pituitary",
+        "english": "Pituitary",
+        "arabic": "ورم الغدة النخامية"
+    }
+]
+
+
+# =====================================================
 # 2. STREAMLIT CONFIGURATION
 # =====================================================
 
@@ -192,13 +231,31 @@ def preprocess_steel_image(image: Image.Image):
     return input_tensor, image_array
 
 
+def preprocess_brain_mri_image(image: Image.Image):
+    """Match V2 training: grayscale source, RGB input, 160x160, 0..255.
+
+    MobileNetV2 rescaling is already part of the saved model.
+    Do not divide these pixel values by 255 here.
+    """
+    image = image.convert("L")
+    image = image.resize(
+        MEDICAL_IMAGE_SIZE,
+        Image.Resampling.BILINEAR
+    )
+    image = image.convert("RGB")
+    image_array = np.asarray(image, dtype=np.float32)
+    input_tensor = np.expand_dims(image_array, axis=0)
+    return input_tensor, image
+
+
 # =====================================================
 # 5. EXPERIMENT TABS
 # =====================================================
 
-digit_tab, industrial_tab = st.tabs([
+digit_tab, industrial_tab, medical_tab = st.tabs([
     "🔢 التعرف على الأرقام",
-    "🏭 فحص عيوب الفولاذ"
+    "🏭 فحص عيوب الفولاذ",
+    "🧠 تحليل صور MRI"
 ])
 
 
@@ -717,11 +774,248 @@ with industrial_tab:
 
 
 # =====================================================
+# TAB 3 - BRAIN MRI EDUCATIONAL CLASSIFICATION
+# =====================================================
+
+with medical_tab:
+
+    st.header("Brain MRI Classification")
+
+    st.caption(
+        "تجربة تعليمية لتصنيف صور الرنين المغناطيسي للدماغ "
+        "إلى الفئات الأربع التي تعلمها النموذج."
+    )
+
+    st.warning(
+        "تنبيه طبي: هذا نموذج تعليمي وبحثي فقط، وليس أداة لتشخيص الأورام. "
+        "التصنيف لا يثبت وجود ورم ولا ينفيه، ولا يُستخدم لاتخاذ قرارات طبية. "
+        "فئة No Tumor تعني فقط أن الصورة تحمل هذا الوسم في مجموعة البيانات."
+    )
+
+    if not MEDICAL_MODEL_FILE.exists():
+
+        st.error("لم يتم العثور على النموذج الطبي.")
+        st.code("models/brain_mri_mobilenetv2_v2.keras")
+
+    else:
+
+        medical_model = load_model(str(MEDICAL_MODEL_FILE))
+
+        medical_upload_col, medical_result_col = st.columns(
+            [1, 1.15],
+            gap="large"
+        )
+
+        with medical_upload_col:
+
+            st.subheader("1. ارفع صورة MRI")
+
+            medical_file = st.file_uploader(
+                "اختر صورة رنين مغناطيسي للدماغ",
+                type=["png", "jpg", "jpeg", "bmp"],
+                key="brain_mri_upload",
+                help=(
+                    "استخدم صورة محورية للدماغ مشابهة لصور بيانات التدريب. "
+                    "لا ترفع صوراً تحتوي على معلومات تعريفية شخصية."
+                )
+            )
+
+            medical_preview = None
+            medical_file_hash = None
+
+            if medical_file is not None:
+
+                medical_bytes = medical_file.getvalue()
+                medical_file_hash = hashlib.sha256(
+                    medical_bytes
+                ).hexdigest()
+
+                if (
+                    st.session_state.get("brain_mri_file_hash")
+                    != medical_file_hash
+                ):
+                    st.session_state.pop(
+                        "brain_mri_prediction",
+                        None
+                    )
+                    st.session_state["brain_mri_file_hash"] = (
+                        medical_file_hash
+                    )
+
+                try:
+                    with Image.open(io.BytesIO(medical_bytes)) as source_image:
+                        medical_preview = ImageOps.exif_transpose(
+                            source_image
+                        ).convert("L")
+
+                    st.image(
+                        medical_preview,
+                        caption="الصورة المرفوعة",
+                        use_container_width=True
+                    )
+
+                except (UnidentifiedImageError, OSError):
+                    st.error("تعذرت قراءة الصورة. اختر ملف صورة صالحاً.")
+                    medical_preview = None
+
+            else:
+                st.info("ارفع صورة MRI لبدء التجربة.")
+
+        with medical_result_col:
+
+            st.subheader("2. نتيجة التصنيف")
+
+            if medical_preview is not None:
+
+                medical_analyze_clicked = st.button(
+                    "🧠 تحليل صورة MRI",
+                    type="primary",
+                    use_container_width=True,
+                    key="brain_mri_analyze_button"
+                )
+
+                if medical_analyze_clicked:
+
+                    try:
+                        with st.spinner("يقوم النموذج بتحليل الصورة..."):
+
+                            medical_input, processed_medical_image = (
+                                preprocess_brain_mri_image(medical_preview)
+                            )
+
+                            # Pixel values remain in 0..255 because the
+                            # MobileNetV2 rescaling layer is inside the model.
+                            medical_probabilities = medical_model.predict(
+                                medical_input,
+                                verbose=0
+                            )[0]
+
+                            if (
+                                len(medical_probabilities) != 4
+                                or not np.isfinite(medical_probabilities).all()
+                            ):
+                                raise ValueError(
+                                    "أعاد النموذج نتائج غير صالحة."
+                                )
+
+                            medical_predicted_index = int(
+                                np.argmax(medical_probabilities)
+                            )
+
+                            st.session_state["brain_mri_prediction"] = {
+                                "file_hash": medical_file_hash,
+                                "predicted_index": medical_predicted_index,
+                                "probabilities": medical_probabilities.tolist(),
+                                "processed_image": np.asarray(
+                                    processed_medical_image
+                                )
+                            }
+
+                    except (ValueError, OSError, tf.errors.OpError) as error:
+                        st.error(f"تعذر تحليل الصورة: {error}")
+
+                medical_result = st.session_state.get(
+                    "brain_mri_prediction"
+                )
+
+                if (
+                    medical_result is not None
+                    and medical_result.get("file_hash") == medical_file_hash
+                ):
+
+                    predicted_index = medical_result["predicted_index"]
+                    predicted_class = MEDICAL_CLASSES[predicted_index]
+                    probabilities = np.asarray(
+                        medical_result["probabilities"],
+                        dtype=float
+                    )
+
+                    st.success("اكتمل التصنيف التعليمي")
+
+                    st.markdown("### الفئة التي رجّحها النموذج")
+                    st.subheader(predicted_class["english"])
+                    st.write(predicted_class["arabic"])
+
+                    st.metric(
+                        "درجة النموذج لهذه الفئة",
+                        f"{probabilities[predicted_index]:.1%}"
+                    )
+
+                    medical_probability_df = pd.DataFrame({
+                        "الفئة": [item["english"] for item in MEDICAL_CLASSES],
+                        "درجة النموذج": probabilities
+                    }).sort_values(
+                        "درجة النموذج",
+                        ascending=False
+                    )
+
+                    st.markdown("**مقارنة درجات الفئات الأربع**")
+                    st.bar_chart(
+                        medical_probability_df.set_index("الفئة"),
+                        y="درجة النموذج"
+                    )
+
+                    with st.expander("عرض الصورة بعد المعالجة"):
+                        st.image(
+                            medical_result["processed_image"],
+                            caption="صورة رمادية محوّلة إلى RGB ومجهزة بحجم 160×160",
+                            width=260
+                        )
+
+                    st.caption(
+                        "درجات النموذج ليست احتمالات الإصابة بالسرطان، "
+                        "ولا تمثل تشخيصاً طبياً."
+                    )
+
+            else:
+                st.info("ارفع صورة MRI صالحة، ثم اضغط على زر التحليل.")
+
+        st.divider()
+        st.subheader("معلومات النموذج الطبي")
+
+        medical_metrics = read_metrics(MEDICAL_METRICS_FILE)
+
+        if medical_metrics:
+            test_metrics = medical_metrics.get("test_metrics", {})
+
+            medical_metric_a, medical_metric_b, medical_metric_c = st.columns(3)
+
+            medical_metric_a.metric(
+                "دقة الاختبار",
+                f"{test_metrics.get('test_accuracy', 0):.2%}"
+            )
+            medical_metric_b.metric(
+                "Macro Precision",
+                f"{test_metrics.get('macro_precision', 0):.2%}"
+            )
+            medical_metric_c.metric(
+                "Macro F1",
+                f"{test_metrics.get('macro_f1', 0):.2%}"
+            )
+
+            st.caption(
+                "هذه نتائج اختبار داخلي على مجموعة البيانات المستخدمة في المشروع؛ "
+                "لا تثبت الأداء السريري أو صلاحية النموذج للاستخدام الطبي."
+            )
+
+        st.markdown(
+            "**الفئات التي تعلم النموذج تصنيفها:** "
+            "Glioma، Meningioma، No Tumor (وسم مجموعة البيانات)، وPituitary."
+        )
+
+        st.warning(
+            "لا تستخدم هذا النموذج لتفسير صور المرضى أو اتخاذ قرارات صحية. "
+            "النسخة المتاحة من مجموعة البيانات محدودة، ولا توفر معرفات مرضى "
+            "تسمح بتقسيم مستقل على مستوى المريض."
+        )
+
+
+# =====================================================
 # 6. FOOTER
 # =====================================================
 
 st.divider()
 
 st.caption(
-    "AI Challenge | Interactive Artificial Intelligence Laboratory"
+    "AI Challenge | Digit Recognition • Industrial AI • Medical MRI Educational Demo"
 )
