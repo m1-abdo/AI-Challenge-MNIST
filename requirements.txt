@@ -1,6 +1,8 @@
+# Runtime dependencies for the Streamlit application
+# Keep this file limited to packages required by app.py.
 tensorflow==2.22.0
 streamlit>=1.53,<2.0
 streamlit-drawable-canvas==0.13.0
 numpy>=1.26
 pandas>=2.2
-pillow>=10.0
+Pillow>=10.0

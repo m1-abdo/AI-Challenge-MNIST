@@ -1,0 +1,4 @@
+# Optional local dependency for preparing the Brain MRI Parquet dataset.
+# Not required by the deployed Streamlit application.
+datasets>=3.3,<5.0
+Pillow>=10.0
