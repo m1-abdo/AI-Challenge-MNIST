@@ -3,217 +3,327 @@
 # AI Challenge
 ### Interactive Artificial Intelligence Laboratory
 
-**من البيانات إلى التعلم، ومن التعلم إلى التنبؤ.**
+**From data to learning, and from learning to intelligent applications.**
 
-[![Open App](https://img.shields.io/badge/Live%20Demo-Open%20App-0E7490?style=for-the-badge)](https://ai-challenge-mnist-fcnhuydwcd8ywwxurev67i.streamlit.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-0E7490?style=for-the-badge)](https://ai-challenge-mnist-fcnhuydwcd8ywwxurev67i.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.22.0-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?style=for-the-badge&logo=streamlit)](https://streamlit.io/)
 
-**An educational, interactive showcase of computer vision and deep learning across handwriting, industrial inspection, and medical-image classification.**
+[English](README.md) | [العربية](README_AR.md)
+
+An educational, interactive showcase of computer vision and deep learning across handwriting recognition, industrial surface inspection, and brain MRI image classification.
 
 </div>
 
 ---
 
-## نبذة عن المشروع
+## Overview
 
-**AI Challenge** مختبر تفاعلي لتطبيقات الذكاء الاصطناعي والرؤية الحاسوبية (Computer Vision). يجمع المشروع ثلاثة نماذج مستقلة، دُرّب كل منها على مجموعة بيانات ومهمة مختلفة، ويتيح للزائر تجربة النماذج مباشرة من المتصفح ومشاهدة نتائج التصنيف ودرجات الفئات.
+**AI Challenge** is an interactive laboratory that demonstrates how machine-learning models can be developed, evaluated, and integrated into practical applications.
 
-لا يقتصر الهدف على عرض نتيجة نموذج جاهز؛ بل توضيح دورة العمل الأساسية لمشاريع تعلم الآلة: **جمع البيانات وتجهيزها ← تدريب النموذج ← تقييمه ← دمجه في تطبيق قابل للاستخدام**.
+The application brings together three independent computer-vision experiments. Each uses a different dataset and model, and allows visitors to submit an input, view the predicted class, and compare the model's scores across its supported classes.
 
-**[جرّب التطبيق مباشرة](https://ai-challenge-mnist-fcnhuydwcd8ywwxurev67i.streamlit.app/)**
+The project demonstrates the main stages of an applied AI workflow:
 
-## التجارب المتاحة
+**Problem definition → Data preparation → Model training → Evaluation → Application integration → Interactive inference**
 
-### 1. Digit Recognition — التعرف على الأرقام المكتوبة باليد
+The goal is not to present these prototypes as finished commercial products. It is to make the development process understandable and explore how similar techniques could be adapted to real problems in manufacturing, healthcare research, and digital services.
 
-- يرسم المستخدم رقماً من 0 إلى 9 على لوحة تفاعلية.
-- تُحوّل اللوحة إلى صورة رقمية ويُجهّز الإدخال بما يتوافق مع نموذج MNIST.
-- يصنّف نموذج CNN الصورة إلى واحدة من عشرة أرقام، ويعرض درجات الفئات.
-- مجموعة البيانات: **MNIST**، وتتضمن 60,000 صورة تدريب و10,000 صورة اختبار، بصور رمادية أصلية بحجم 28×28 بكسل. [المصدر](https://keras.io/api/datasets/mnist/).
-
-### 2. Industrial AI Inspector — تصنيف عيوب أسطح الفولاذ
-
-- يرفع المستخدم صورة مقربة لسطح فولاذ.
-- يحوّل التطبيق الصورة إلى Grayscale ويعيد تحجيمها إلى 128×128 ثم يطبع قيم البكسلات إلى المجال 0–1.
-- يصنّف نموذج CNN الصورة إلى واحدة من ست فئات في مجموعة NEU-CLS:
-
-| الرمز | الفئة | الوصف بالعربية |
-|---|---|---|
-| CR | Crazing | تشققات السطح |
-| IN | Inclusion | شوائب |
-| PA | Patches | بقع سطحية |
-| PS | Pitted Surface | أسطح منقّرة |
-| RS | Rolled-in Scale | قشور الدرفلة |
-| SC | Scratches | خدوش |
-
-- مجموعة NEU-CLS المستخدمة تحتوي على **1,800 صورة رمادية**، بواقع 300 صورة لكل فئة، وبحجم أصلي 200×200 بكسل. [مرجع عن المجموعة](https://www.mdpi.com/1996-1944/13/20/4629).
-- **نتيجة الاختبار المسجلة في هذا المشروع: 95.19%** على مجموعة اختبار من 270 صورة (257 تصنيفاً صحيحاً من 270).
-
-> **حدود مهمة:** مجموعة NEU-CLS المستخدمة تتضمن ست فئات عيوب فقط ولا تتضمن فئة للمنتج السليم. لذلك يختار النموذج أقرب فئة من الفئات الست لكل صورة؛ ولا يجوز تفسير النتيجة على أنها حكم بأن المنتج سليم أو معيب، كما أن النموذج ليس نظام فحص صناعي معتمداً.
-
-### 3. Medical AI — تصنيف صور MRI للدماغ
-
-- يرفع المستخدم صورة رنين مغناطيسي للدماغ (MRI).
-- يجهّز التطبيق الصورة كصورة رمادية، ثم يحولها إلى RGB ويعيد تحجيمها إلى 160×160 بكسل.
-- يستخدم التطبيق نموذج **MobileNetV2** مع Transfer Learning وFine-Tuning لتصنيف الصورة إلى إحدى الفئات الأربع:
-  - Glioma
-  - Meningioma
-  - No Tumor (dataset label)
-  - Pituitary
-- النسخة المتاحة من مستودع البيانات المستخدم تحتوي على **1,311 صورة**؛ وهي عينة من المجموعة المجمعة الأكبر. [صفحة مجموعة البيانات](https://huggingface.co/datasets/AIOmarRehan/Brain_Tumor_MRI_Dataset).
-- **نتيجة الاختبار المسجلة للنموذج V2: 81.22% Accuracy و79.40% Macro F1** على مجموعة اختبار من 197 صورة.
-
-> **تنبيه طبي:** هذا النموذج تجربة تعليمية لتصنيف صور من مجموعة بيانات عامة، وليس أداة لتشخيص الأورام أو نفيها أو اتخاذ قرار علاجي. تصنيف `No Tumor` يعني أن الصورة تحمل هذا الوسم في مجموعة البيانات، ولا يثبت أن الصورة طبيعية. النسخة المستخدمة لا توفر معرفات المرضى؛ لذلك كان التقسيم على مستوى الصور ولا يضمن فصل صور المريض نفسه بين المجموعات. لا تستخدم صور مرضى أو بيانات صحية شخصية في التطبيق العام.
+**[Launch the live application](https://ai-challenge-mnist-fcnhuydwcd8ywwxurev67i.streamlit.app/)**
 
 ---
 
-## التقنيات المستخدمة
+## Experiments
 
-| التقنية | الاستخدام |
+### 1. Handwritten Digit Recognition
+
+**Task:** Recognize a handwritten digit from 0 to 9.
+
+- The visitor draws a digit on an interactive canvas.
+- The drawing is converted into a grayscale image and preprocessed to match the model's expected input.
+- A Convolutional Neural Network (CNN) predicts one of the ten digit classes.
+- The application displays the predicted digit and the scores for all classes.
+
+**Dataset:** [MNIST](https://keras.io/api/datasets/mnist/), containing 60,000 training images and 10,000 test images. Each image is a 28 × 28 grayscale image.
+
+**Model:** CNN built with TensorFlow/Keras.
+
+**Recorded test result:** **99.20% accuracy** on the 10,000-image MNIST test set, after five training epochs.
+
+### 2. Industrial AI Inspector — Steel Surface Defect Classification
+
+**Task:** Classify an uploaded steel-surface image into one of six defect categories.
+
+The application converts the uploaded image to grayscale, resizes it to 128 × 128 pixels, and normalizes pixel values to the 0–1 range before inference.
+
+| Code | Class | Description |
+|---|---|---|
+| CR | Crazing | Fine surface cracks |
+| IN | Inclusion | Inclusions in the material |
+| PA | Patches | Surface patches |
+| PS | Pitted Surface | Pitted or porous-looking surface |
+| RS | Rolled-in Scale | Rolled-in oxide scale |
+| SC | Scratches | Surface scratches |
+
+**Dataset:** NEU-CLS, containing 1,800 grayscale images: 300 images per class. The images are originally 200 × 200 pixels. The project split the data into 1,260 training images, 270 validation images, and 270 test images.
+
+**Model:** A custom CNN classifier.
+
+**Recorded test result:** **95.19% accuracy** (257 correct predictions out of 270 test images).
+
+> **Important limitation:** The six-class dataset does not include a Normal or defect-free class. The model therefore always selects among the six known defect categories. It cannot determine whether a steel product is defect-free, locate a defect, or measure its dimensions. This is an experimental classifier, not a certified industrial inspection system.
+
+Dataset reference: [NEU surface defect dataset paper](https://www.mdpi.com/1996-1944/13/20/4629).
+
+### 3. Medical AI — Brain MRI Image Classification
+
+**Task:** Classify a brain MRI image into one of the four labels represented in the selected dataset:
+
+- **Glioma**
+- **Meningioma**
+- **No Tumor** — a dataset label, not a medical conclusion
+- **Pituitary**
+
+The application converts the uploaded image to grayscale, resizes it to 160 × 160 pixels, and converts it to RGB for the model.
+
+**Model:** MobileNetV2 with ImageNet pretraining, Transfer Learning, and fine-tuning of the final backbone layers.
+
+**Dataset:** The selected [Brain Tumor MRI dataset repository](https://huggingface.co/datasets/AIOmarRehan/Brain_Tumor_MRI_Dataset) provides a subset of **1,311 images**, rather than the full 7,023-image collection. The prepared split contains 917 training images, 197 validation images, and 197 test images.
+
+**Recorded V2 test results:**
+
+| Metric | Result |
+|---|---:|
+| Accuracy | **81.22%** |
+| Macro Precision | 81.27% |
+| Macro Recall | 80.29% |
+| Macro F1-score | **79.40%** |
+| Test images | 197 |
+
+Per-class results show why accuracy alone is not sufficient:
+
+| Class | Precision | Recall | F1-score |
+|---|---:|---:|---:|
+| Glioma | 85.00% | 75.56% | 80.00% |
+| Meningioma | 77.42% | 52.17% | 62.34% |
+| No Tumor | 93.44% | 93.44% | 93.44% |
+| Pituitary | 69.23% | 100.00% | 81.82% |
+
+> **Medical and dataset limitations:** This is an educational image-classification experiment, not a diagnostic tool. It must not be used to diagnose or rule out a tumor, guide treatment, or make health decisions. No Tumor means only that the image has that label in the dataset; it does not establish that a patient is healthy. The selected source does not provide patient identifiers, so the split is image-level rather than patient-level. Images from the same patient may therefore not be guaranteed to stay within one split. The V2 test set had already been used to evaluate V1, so the V2 result is not an untouched external validation.
+
+---
+
+## Model Results at a Glance
+
+| Experiment | Model | Test set | Test accuracy | Additional metric |
+|---|---|---:|---:|---:|
+| Digit Recognition | CNN | 10,000 | **99.20%** | Test loss: 0.0248 |
+| Steel Defects | Custom CNN | 270 | **95.19%** | 257 / 270 correct |
+| Brain MRI V2 | MobileNetV2 Fine-Tuning | 197 | **81.22%** | Macro F1: 79.40% |
+
+These figures come from the evaluation reports included in this repository. They describe performance on the specific test splits used during development; they do not guarantee performance on new images or in real-world environments. Results across the three tasks should not be compared as though they were measured on the same problem or dataset.
+
+Detailed reports:
+
+- [MNIST training and test metrics](reports/training_metrics.json)
+- [NEU-CLS V2 evaluation report](reports/neu_training_metrics_v2.json)
+- [Brain MRI V2 evaluation report](reports/brain_mri_metrics_v2.json)
+
+---
+
+## How the Application Works
+
+1. **Input:** The visitor draws a digit or uploads an image.
+2. **Preprocessing:** The application reads the image, converts its color mode, resizes it, and normalizes pixel values where required.
+3. **Model loading:** The relevant trained model is loaded from the `models/` directory.
+4. **Inference:** The preprocessed image is passed to the selected model.
+5. **Classification:** The model returns a score for each class; the class with the highest score is displayed as the prediction.
+6. **Visualization:** The application displays the predicted class, class-score comparison, and available evaluation metrics.
+
+The application uses Streamlit's resource caching to avoid reloading models on every interaction.
+
+**Note:** Model scores, including Softmax outputs, are not necessarily calibrated probabilities and should not be interpreted as certainty.
+
+---
+
+## Technology Stack
+
+| Technology | Role |
 |---|---|
-| Python | لغة البرمجة الأساسية |
-| TensorFlow / Keras | بناء النماذج وتدريبها وتشغيل التنبؤ |
-| CNN | تصنيف الأرقام وصور عيوب الفولاذ |
-| MobileNetV2 | نموذج طبي مبني على Transfer Learning |
-| NumPy | تمثيل الصور ومعالجة المصفوفات الرقمية |
-| Pandas | تنظيم النتائج والجداول |
-| Pillow (PIL) | قراءة الصور وتحويلها وتغيير أحجامها |
-| Streamlit | بناء واجهة الويب التفاعلية |
-| streamlit-drawable-canvas | لوحة رسم الأرقام |
-| GitHub | إدارة الشيفرة والنسخ |
-| Streamlit Community Cloud | استضافة التطبيق |
+| Python 3.13 | Main programming language used in the development environment |
+| TensorFlow / Keras | Model development, training, loading, and inference |
+| Convolutional Neural Networks (CNNs) | MNIST and steel-defect classification |
+| MobileNetV2 | Transfer-learning backbone for the MRI experiment |
+| Transfer Learning / Fine-Tuning | Adapting pretrained image features to the MRI dataset |
+| NumPy | Numerical arrays and image tensors |
+| Pandas | Tabular presentation of class scores |
+| Pillow (PIL) | Image loading, conversion, and resizing |
+| Streamlit | Interactive web application |
+| streamlit-drawable-canvas | Handwriting input canvas |
+| GitHub | Source-code and project-version management |
+| Streamlit Community Cloud | Public application hosting |
 
-## كيف يعمل التطبيق؟
+---
 
-1. **Input:** رسم رقم أو رفع صورة.
-2. **Preprocessing:** قراءة الصورة، تحويل الألوان، تغيير الحجم، وتطبيع القيم عند الحاجة.
-3. **Inference:** تحميل النموذج المدرب المناسب وتمرير الصورة إليه.
-4. **Classification:** إنتاج درجات الفئات واختيار الفئة ذات أعلى درجة.
-5. **Visualization:** عرض التصنيف ودرجات الفئات ومعلومات تقييم النموذج.
+## Repository Structure
 
-تُحمّل النماذج عند الحاجة وتُخزّن مواردها باستخدام `st.cache_resource` لتجنب إعادة تحميلها مع كل تفاعل في الصفحة.
+```text
+AI-Challenge-MNIST/
+├── README.md
+├── README_AR.md
+├── app.py
+├── requirements.txt
+├── requirements-data.txt
+├── train_model.py
+├── train_model.bat
+├── run_app.bat
+├── src/
+│   ├── __init__.py
+│   ├── model.py
+│   └── preprocessing.py
+├── models/
+│   ├── mnist_cnn.keras
+│   ├── neu_surface_defects_v2_deploy.keras
+│   └── brain_mri_mobilenetv2_v2.keras
+└── reports/
+    ├── training_metrics.json
+    ├── neu_training_metrics_v2.json
+    └── brain_mri_metrics_v2.json
+```
 
-## نتائج النماذج
+The trained model files and evaluation reports required by the application are included in the repository. The original image datasets and local preparation files are not included.
 
-| التجربة | النموذج | مجموعة الاختبار | النتيجة المسجلة |
-|---|---|---:|---:|
-| Digit Recognition | CNN على MNIST | 10,000 صورة في مجموعة MNIST القياسية | راجع تقرير `reports/training_metrics.json` إن كان متاحاً |
-| Industrial AI | CNN مخصص | 270 صورة | **95.19% Accuracy** |
-| Brain MRI V2 | MobileNetV2 Fine-Tuning | 197 صورة | **81.22% Accuracy / 79.40% Macro F1** |
+---
 
-هذه النتائج تخص تقسيمات البيانات المستخدمة في المشروع، ولا تمثل ضماناً للأداء على بيانات جديدة من بيئات مختلفة. لا تقارن دقة المهام المختلفة مباشرة؛ فمجموعات البيانات وعدد الفئات وطبيعة الصور مختلفة.
+## Run Locally
 
-## تشغيل المشروع محلياً
+### Requirements
 
-### المتطلبات
+- Python **3.13** is the version used in the current development environment.
+- Git.
+- Internet access for installing dependencies and, on the first MNIST training run, downloading the dataset.
+- Enough disk space for the Python environment and model files.
 
-- Python 3.13 (الإصدار المستخدم في بيئة التطوير المحلية لهذا المشروع).
-- مساحة تخزين كافية لملفات النماذج.
-- اتصال بالإنترنت عند تثبيت المكتبات أو تنزيل ملفات النماذج والبيانات لأول مرة.
-
-### التثبيت
+### 1. Clone the repository
 
 ```powershell
-# 1. Clone the repository
 git clone https://github.com/m1-abdo/AI-Challenge-MNIST.git
 cd AI-Challenge-MNIST
+```
 
-# 2. Create a virtual environment
+### 2. Create and activate a virtual environment
+
+```powershell
 py -3.13 -m venv .venv
-
-# 3. Activate it (PowerShell)
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
+```
 
-# 4. Install application dependencies
+The execution-policy command applies only to the current PowerShell session.
+
+### 3. Install application dependencies
+
+```powershell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
 
-# 5. Run the app
+### 4. Run the application
+
+```powershell
 python -m streamlit run app.py
 ```
 
-سيفتح Streamlit التطبيق محلياً، عادةً على `http://localhost:8501`.
+Streamlit will provide a local address, usually:
 
-### ملفات النماذج المطلوبة لتشغيل التجارب
+```text
+http://localhost:8501
+```
 
-تأكد من وجود ملفات النماذج التي يشير إليها `app.py`:
+### Required model and report files
+
+The application expects these files to be present:
 
 ```text
 models/
 ├── mnist_cnn.keras
 ├── neu_surface_defects_v2_deploy.keras
 └── brain_mri_mobilenetv2_v2.keras
-```
 
-وتقارير التقييم:
-
-```text
 reports/
 ├── training_metrics.json
 ├── neu_training_metrics_v2.json
 └── brain_mri_metrics_v2.json
 ```
 
-إذا لم يتوفر ملف نموذج، ستظهر رسالة توضح النموذج المفقود. لا يحتوي المستودع على مجموعات الصور التدريبية؛ تُجهّز البيانات محلياً وفق تعليمات كل مجموعة.
+The repository already includes these trained models and reports. You do not need to retrain them just to run the application.
 
-## تجهيز البيانات والتدريب
+---
 
-ملف `requirements.txt` مخصص لتشغيل التطبيق المنشور. أما تجهيز مجموعة Brain MRI من ملف Parquet فيحتاج إلى مكتبة `datasets` الإضافية، ويمكن تثبيتها محلياً عند الحاجة:
+## Training and Data Preparation
+
+### MNIST
+
+The repository includes `train_model.py` for training the MNIST CNN. It downloads MNIST on the first run, caches the dataset locally, trains the model, evaluates it on the test set, and saves the model and metrics.
+
+```powershell
+python train_model.py --epochs 5
+```
+
+Outputs:
+
+- `models/mnist_cnn.keras`
+- `reports/training_metrics.json`
+- `data/mnist.npz` — local dataset cache
+
+### Industrial and Brain MRI models
+
+The current repository includes the trained model files and their evaluation reports for these experiments. It does **not** include the complete training pipelines or original image datasets for the industrial and MRI models.
+
+The optional `requirements-data.txt` file contains an additional dependency for local Brain MRI dataset preparation. It is not required to run the deployed Streamlit application:
 
 ```powershell
 python -m pip install -r requirements-data.txt
 ```
 
-تُحفظ مجموعات البيانات محلياً داخل `data/` ولا ينبغي رفعها إلى مستودع GitHub. ملفات التدريب وتقاريرها مفيدة لإعادة التجارب وتوثيق النتائج، لكن تشغيل التطبيق المنشور يحتاج إلى ملفات النماذج وتقارير المقاييس المشار إليها أعلاه.
+Do not commit large raw datasets, private medical images, virtual environments, or temporary files to the public repository.
 
-## النشر على Streamlit Community Cloud
+---
 
-1. تأكد من رفع `app.py` و`requirements.txt` وملفات النماذج المطلوبة إلى مستودع GitHub.
-2. افتح [Streamlit Community Cloud](https://share.streamlit.io/).
-3. اربط حساب GitHub واختر المستودع والفرع `main` وملف التشغيل `app.py`.
-4. ينشئ Streamlit بيئة التطبيق اعتماداً على `requirements.txt` ويشغل الواجهة. [دليل النشر الرسمي](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+## Deployment
 
-## هيكل المشروع
+The live application is hosted on [Streamlit Community Cloud](https://share.streamlit.io/).
 
-```text
-AI-Challenge-MNIST/
-├── app.py
-├── requirements.txt
-├── requirements-data.txt
-├── src/
-│   └── preprocessing.py
-├── models/
-│   ├── mnist_cnn.keras
-│   ├── neu_surface_defects_v2_deploy.keras
-│   └── brain_mri_mobilenetv2_v2.keras
-├── reports/
-│   ├── training_metrics.json
-│   ├── neu_training_metrics_v2.json
-│   └── brain_mri_metrics_v2.json
-├── data/                 # Local only; not committed
-└── samples/              # Local demo samples; not committed
-```
+To deploy your own copy:
 
-## حدود المشروع والمسؤولية
+1. Push the application code, `requirements.txt`, trained model files, and required reports to GitHub.
+2. Open Streamlit Community Cloud and connect your GitHub account.
+3. Select this repository, the `main` branch, and `app.py` as the entry point.
+4. Deploy the application and check the logs if dependency installation or model loading fails.
 
-- المشروع نموذج تعليمي وتجريبي، وليس منتجاً صناعياً أو طبياً معتمداً.
-- مخرجات Softmax هي درجات النموذج بين الفئات المعروفة، وليست بالضرورة احتمالات معايرة للواقع.
-- المصنفات الحالية لا تملك آلية موثوقة لاكتشاف الصور الخارجة عن نطاق بيانات التدريب؛ قد تُسند صورة غير مناسبة إلى إحدى الفئات المتاحة.
-- نموذج الفولاذ لا يملك فئة `Normal` ولا يحدد موضع العيب أو حدوده.
-- نموذج MRI لا يحدد موضع الورم ولا يثبت وجود مرض أو ينفيه، ولا ينبغي استخدامه لاتخاذ قرارات صحية.
-- نتائج الاختبار الحالية مرتبطة بمجموعات البيانات والتقسيمات المستخدمة أثناء التطوير، وتحتاج إلى تحقق خارجي مستقل قبل أي استخدام واقعي.
-- لا ترفع صور المرضى أو بيانات شخصية أو ملفات سرية إلى النسخة العامة من التطبيق.
+See the [official Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
 
-## مصادر البيانات
+---
 
-- [MNIST — Keras Dataset Documentation](https://keras.io/api/datasets/mnist/)
-- [NEU-CLS — Steel Surface Defect Dataset Reference](https://www.mdpi.com/1996-1944/13/20/4629)
+## Limitations and Responsible Use
+
+- This project is an educational and experimental prototype, not a certified industrial, medical, or commercial product.
+- A high test score on a particular dataset does not guarantee performance on new data, different cameras, different image quality, or different operating environments.
+- The steel-defect classifier has six defect classes and no defect-free class; it does not localize defects.
+- The MRI classifier is not a diagnostic system and must not be used for medical decisions.
+- The MRI source subset lacks patient identifiers, preventing a verified patient-level split.
+- Model output scores are not necessarily calibrated probabilities.
+- Images outside the training distribution may still be assigned to one of the model's known classes.
+- Do not upload identifiable patient images, private data, or confidential industrial images to the public demo.
+
+## Dataset References
+
+- [MNIST — TensorFlow/Keras dataset documentation](https://keras.io/api/datasets/mnist/)
+- [NEU-CLS — Steel surface defect dataset reference](https://www.mdpi.com/1996-1944/13/20/4629)
 - [Brain Tumor MRI Dataset — Hugging Face](https://huggingface.co/datasets/AIOmarRehan/Brain_Tumor_MRI_Dataset)
 
-يرجى مراجعة شروط الاستخدام والإسناد الخاصة بالمصادر الأصلية قبل إعادة توزيع البيانات أو استخدامها في منتج تجاري. نشر هذا المستودع لا يعني امتلاك حقوق مجموعات البيانات الأصلية.
+Please review the original dataset terms and attribution requirements before redistributing data or using it commercially. The presence of a dataset reference in this project does not transfer ownership of the original data.
 
 ---
 
